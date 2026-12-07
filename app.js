@@ -482,7 +482,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const logs = [
             { type: "system", text: "[SYS] Initializing data cleaning environment..." },
             { type: "log", text: "[LOG] Importing libraries: pandas as pd, numpy as np..." },
-            { type: "info", text: "[INFO] Reading input file: C:/Users/Deepshikha/customer_churn_raw.csv" },
+            { type: "info", text: "[INFO] Reading input file: ./customer_churn_raw.csv" },
             { type: "log", text: "[LOG] Loaded raw dataset. Dimensions: (1000, 21)" },
             { type: "info", text: "[INFO] Standardizing inconsistent text values..." },
             { type: "success", text: "[SUCCESS] Standardized casing for 'gender' field. Capitalized 102 rows ('female'/'FEMALE' -> 'Female')." },
@@ -495,7 +495,7 @@ document.addEventListener("DOMContentLoaded", () => {
             { type: "success", text: "[SUCCESS] Successfully imputed 20 active customer rows." },
             { type: "info", text: "[INFO] Dropping duplicate subscriber accounts based on 'customerID'..." },
             { type: "log", text: "[LOG] Scanned 1,000 records. No duplicate entries detected." },
-            { type: "info", text: "[INFO] Exporting cleaned file to target CSV: C:/Users/Deepshikha/customer_churn_clean.csv" },
+            { type: "info", text: "[INFO] Exporting cleaned file to target CSV: ./customer_churn_clean.csv" },
             { type: "success", text: "[SUCCESS] Export complete. Ready for database serialization." },
             { type: "system", text: "[SYS] Pipeline executed successfully (Process status code 0)." }
         ];
