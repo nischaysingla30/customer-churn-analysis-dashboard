@@ -99,6 +99,16 @@ WHERE
     AND Contract = 'Month-to-month'
     AND TechSupport = 'No'
     AND tenure <= 12
-    AND MonthlyCharges >= (SELECT PERCENTILE_CONT(0.75) WITHIN GROUP (ORDER BY MonthlyCharges) FROM customers) -- Postgres syntax
+    AND MonthlyCharges >= (
+        -- 75th-percentile threshold computed with window functions (runs on SQLite, PostgreSQL and MySQL 8)
+        SELECT MIN(MonthlyCharges)
+        FROM (
+            SELECT MonthlyCharges,
+                   ROW_NUMBER() OVER (ORDER BY MonthlyCharges) AS rn,
+                   COUNT(*) OVER () AS n
+            FROM customers
+        ) ranked
+        WHERE rn > 0.75 * n
+    )
 ORDER BY MonthlyCharges DESC, tenure ASC
 LIMIT 10;
